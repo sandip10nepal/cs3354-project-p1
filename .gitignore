@@ -1,3 +1,10 @@
+node_modules/
+dist/
+.env
+pgdata/
+pgdata-test/
+*.log
+.DS_Store
 .DS_Store
 ~$*.docx
 node_modules/

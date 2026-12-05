@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@layer base {
+  :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
