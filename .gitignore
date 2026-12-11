@@ -8,3 +8,4 @@ pgdata-test/
 .DS_Store
 ~$*.docx
 node_modules/
+coverage/

@@ -1,0 +1,71 @@
+{
+  "node": "v24.13.0",
+  "database": "disk-backed embedded PostgreSQL (PGlite)",
+  "transport": "TCP loopback",
+  "orders": 50,
+  "tables": 20,
+  "spreadMs": 30000,
+  "pollMs": 3000,
+  "thresholdMs": 5000,
+  "seed": 3354,
+  "scenarios": {
+    "nominal": {
+      "stallRate": 0.02,
+      "stallMs": 1000
+    },
+    "degraded": {
+      "stallRate": 0.2,
+      "stallMs": 2000
+    }
+  },
+  "runs": [
+    {
+      "scenario": "nominal",
+      "committedOrders": 50,
+      "push": {
+        "delivered": 50,
+        "missed": 0,
+        "within5s": 50,
+        "percentWithin5s": 100,
+        "p50Ms": 96,
+        "p95Ms": 168,
+        "maxMs": 1077,
+        "simulatedThresholdMet": true
+      },
+      "polling": {
+        "delivered": 50,
+        "missed": 0,
+        "within5s": 50,
+        "percentWithin5s": 100,
+        "p50Ms": 1720,
+        "p95Ms": 3560,
+        "maxMs": 4000,
+        "simulatedThresholdMet": true
+      }
+    },
+    {
+      "scenario": "degraded",
+      "committedOrders": 50,
+      "push": {
+        "delivered": 50,
+        "missed": 0,
+        "within5s": 50,
+        "percentWithin5s": 100,
+        "p50Ms": 167,
+        "p95Ms": 4058,
+        "maxMs": 4124,
+        "simulatedThresholdMet": true
+      },
+      "polling": {
+        "delivered": 50,
+        "missed": 0,
+        "within5s": 33,
+        "percentWithin5s": 66,
+        "p50Ms": 4236,
+        "p95Ms": 8406,
+        "maxMs": 8722,
+        "simulatedThresholdMet": false
+      }
+    }
+  ]
+}
