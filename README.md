@@ -2,7 +2,7 @@
 
 **Course:** CE/CS/SE 3354 · Software Engineering · Fall 2026  
 **Team:** Team 07, Section 005  
-**Milestone:** P2 — Analysis and High-Level Design (Baseline v1.0)
+**Milestone:** P3 — Final System, Testing, Report, and Demo (Version 2.0, tagged `p3`)
 
 ## Team Members
 | Name | NetID | GitHub Username | Role |
@@ -16,8 +16,12 @@
 | Manideep Pendyala | mcp230000 | `Manideep728` | Usability & Prototype Evidence Lead |
 
 ## Repository Structure
-* `/docs/p2/` — Milestone P2 final report PDF (tagged `p2`) and section drafts (`/docs/p2/sections/`).
-* `/docs/p2/diagrams/` — Editable diagram source files (Domain Model, Analysis Sequence Diagrams, Component View, and UML Deployment View).
+* `/client/` — React + Vite + Tailwind CSS presentation tier (`/pos` Server POS and `/kds` Kitchen Display System).
+* `/server/` — Express REST API, `ws` WebSocket broker (`/ws`), PostgreSQL/PGlite pool adapter, and Vitest integration/restart tests (`/server/tests/`).
+* `/db/` — PostgreSQL DDL schema and idempotent seed script (`init.sql`).
+* `/docs/p1/` — Milestone P1 baseline artifacts (`v0.8`).
+* `/docs/p2/` — Milestone P2 final report PDF (tagged `p2`), section drafts (`/docs/p2/sections/`), and editable diagrams (`/docs/p2/diagrams/`).
+* `/docs/p3/` — Milestone P3 final report (`CS3354_F2026_P3_Team#7.docx`, tagged `p3`) and P3 section drafts (`/docs/p3/sections/`).
 * `/docs/elicitation/interviews.md` — Stakeholder elicitation notes and operational workflow transcripts (`[R3]`).
 * `/spikes/` — Milestone P2 Section 8 architecture prototype spike (`S-01`), setup instructions, and measured benchmark results.
 
@@ -53,7 +57,7 @@ Runs out-of-the-box with **only Node.js (>= 22.0.0)**—no Docker or external Po
 npm test
 ```
 
-Runs the Vitest + Supertest + `ws` integration suite in `server/tests/orders.integration.test.js` against PGlite (`./pgdata-test`), verifying `FR-07`, `FR-09`, `FR-10`, `FR-11`, `FR-12`, `QR-01`, and `QR-05`.
+Runs the Vitest + Supertest + `ws` test suites in `server/tests/orders.integration.test.js` (T1–T4) and `server/tests/persistence.restart.test.js` (T5) sequentially against PGlite (`./pgdata-test`), verifying `FR-07`, `FR-09`, `FR-10`, `FR-11`, `FR-12`, `QR-01`, and `QR-05`.
 
 ## Architecture
 - **ADR-01 (3-Tier + Event-Driven):** React + Vite + Tailwind CSS (`/client`), Node.js + Express + `ws` (`/server`), PostgreSQL (`@electric-sql/pglite` by default, or external PostgreSQL 16 via `DATABASE_URL`).
